@@ -1,10 +1,5 @@
 [config]
-caching = true
-
-[config.wallpaper]
-set = true
-pre_hook = "pkill swaybg"
-command = "swaybg --mode fill --image '{{ "{{" }} image {{ "}}" }}' > /dev/null 2>&1 &"
+caching = false
 
 [templates.niri]
 input_path = "~/.config/matugen/templates/niri.kdl"
