@@ -48,6 +48,7 @@ prepend_rules = [
     # filetypes
     { url = "*.xcf", use = "edit-image" },
     { url = "*.ase*", use = "edit-image-pixel" },
+    { url = "*.png", use = [ "view-image", "edit-image", "edit-image-pixel", "edit-image-pixel-model" ] },
     { url = "*.html", use = [ "text", "browser" ] },
     { url = "*.pdf", use = [ "browser", "ebook-reader" ] },
 
