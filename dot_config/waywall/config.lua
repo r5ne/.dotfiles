@@ -68,7 +68,7 @@ return {
 
 
     -- ==== MISC ====
-    sens_change = { enabled = true, normal = 8.86700361, tall = 0.59816276 }, -- make sure raw input is off
+    sens_change = { enabled = true, normal = 8.72284201, tall = 0.5884377 }, -- make sure raw input is off
     enable_resize_animations = false,
 
 }
