@@ -11,3 +11,7 @@ mise install
 
 echo "\033[1;34m::\033[0m Installing coursier tools"
 cs install metals
+
+echo "\033[1;34m::\033[0m Starting wallpaper switching timer"
+systemctl --user daemon-reload
+systemctl --user enable --now switch-wallpapers.timer
