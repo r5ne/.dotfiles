@@ -25,6 +25,12 @@ window-rule {
     open-on-workspace "chat"
 }
 
+// Fullscreen window overrides
+window-rule {
+    match title="waywall"
+    open-fullscreen true
+}
+
 // Floating window overrides
 // Browser PiP modes
 window-rule {
