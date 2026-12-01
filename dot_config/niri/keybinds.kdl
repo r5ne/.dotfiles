@@ -112,6 +112,9 @@ binds {
     Ctrl+Shift+Print hotkey-overlay-title="Copy a screenshot of the screen to the clipboard" { spawn-sh "niri msg action screenshot-screen --write-to-disk=false"; }
     Mod+Print hotkey-overlay-title="Save a screenshot of the active window" { screenshot-window; }
     Mod+Shift+Print hotkey-overlay-title="Copy a screenshot of the active window to the clipboard" { spawn-sh "niri msg action screenshot-window --write-to-disk=false"; }
+
+    // Color picker
+    Mod+Insert hotkey-overlay-title="Pick a color on the screen" { spawn "hyprpicker"; }
 }
 
 // Disable all gestures
