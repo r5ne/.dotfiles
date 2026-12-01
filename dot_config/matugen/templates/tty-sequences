@@ -2,10 +2,10 @@
 \]4;8;{{colors.surface_container_high.dark.hex}}
 \]4;1;{{colors.error.dark.hex           | auto_lightness: 15 }}
 \]4;9;{{colors.error.dark.hex           | auto_lightness: 10 }}
-\]4;2;{{colors.tertiary.dark.hex        | auto_lightness: 25 }}
-\]4;10;{{colors.tertiary.dark.hex       | auto_lightness: 10 }}
-\]4;3;{{colors.tertiary.dark.hex        | auto_lightness: 20 }}
-\]4;11;{{colors.tertiary_fixed.dark.hex | auto_lightness: 10 }}
+]4;2;<* if {{ is_pinned }} *>{{colors.pinned_2.default.hex}}<* else *>{{colors.tertiary.dark.hex | auto_lightness: 25 }}<* endif *>
+\]4;10;<* if {{ is_pinned }} *>{{colors.pinned_10.default.hex}}<* else *>{{colors.tertiary.dark.hex | auto_lightness: 10 }}<* endif *>
+\]4;3;<* if {{ is_pinned }} *>{{colors.pinned_3.default.hex}}<* else *>{{colors.tertiary.dark.hex | auto_lightness: 20 }}<* endif *>
+\]4;11;<* if {{ is_pinned }} *>{{colors.pinned_11.default.hex}}<* else *>{{colors.tertiary_fixed.dark.hex | auto_lightness: 10 }}<* endif *>
 \]4;4;{{colors.secondary.dark.hex       | auto_lightness: 25 }}
 \]4;12;{{colors.secondary.dark.hex      | auto_lightness: 10 }}
 \]4;5;{{colors.secondary.dark.hex       | auto_lightness: 20 }}
