@@ -20,6 +20,9 @@ edit-image = [
 edit-image-pixel = [
     { run = "aseprite %s", orphan = true, for = "unix", desc = "Edit pixel art" }
 ]
+edit-image-pixel-model = [
+    { run = "blockbench %s", orphan = true, for = "unix", desc = "Edit low poly model" }
+]
 
 # Videos
 video = [
@@ -49,7 +52,7 @@ prepend_rules = [
     { url = "*.pdf", use = [ "browser", "ebook-reader" ] },
 
     # mime types
-    { mime = "image/*", use = [ "view-image", "edit-image", "edit-image-pixel" ] },
+    { mime = "image/*", use = [ "view-image", "edit-image" ] },
     { mime = "video/*", use = "video" },
     { mime = "text/*", use = [ "text", "text-orphan" ] },
 ]
