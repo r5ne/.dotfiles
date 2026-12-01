@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+WALLPAPER_DIR={{ joinPath .xdg_pictures_dir "wallpapers" | quote }}
+target="${1:-$WALLPAPER_DIR}"
+
+[ -d "$target" ] || { printf 'Directory not found: %s\n' "$target" >&2; exit 1; }
+
+unconfigured=$(
+    find -L "$target" -not -path '*/.*' -type f \( \
+        -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \
+    \) | while IFS= read -r img; do
+        real=$(realpath -- "$img")
+        [ ! -f "${real}.meta" ] && printf '%s\n' "$real"
+    done | sort -u
+)
+
+if [ -z "$unconfigured" ]; then
+    printf 'All wallpapers in %s already have a .meta file.\n' "$target"
+    exit 0
+fi
+
+count=$(printf '%s\n' "$unconfigured" | wc -l)
+chosen=$(printf '%s\n' "$unconfigured" | shuf -n 1)
+
+printf '%d untuned wallpapers remaining -> %s\n' "$count" "$chosen"
+exec test-matugen-schemes.sh "$chosen"
