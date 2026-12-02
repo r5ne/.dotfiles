@@ -1,6 +1,33 @@
 #!/bin/sh
 set -eu
 
+base_matugen_context() {
+    cat <<'EOF'
+{"is_static":false,"is_pinned":false,"colors":{
+  "pinned_2":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "pinned_3":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "pinned_10":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "pinned_11":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_0":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_1":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_2":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_3":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_4":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_5":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_6":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_7":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_8":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_9":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_10":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_11":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_12":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_13":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_14":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_15":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}}
+}}
+EOF
+}
+
 build_tertiary_override() {
     awk -v hex="$1" -v mode="${2:-exact}" '
     function hex2dec(s,   i, c, v, n) {
@@ -101,7 +128,7 @@ if [ "${1:-}" = "--apply" ]; then
         override_json=$(build_tertiary_override "$accent" "$accent_type")
         matugen image -t "$type" --source-color-index "$index" --import-json-string "$override_json" "$canonical"
     else
-        matugen image -t "$type" --source-color-index "$index" --import-json-string '{"is_pinned":false}' "$canonical"
+        matugen image -t "$type" --source-color-index "$index" --import-json-string "$(base_matugen_context)" "$canonical"
     fi
     exit 0
 fi

@@ -1,6 +1,33 @@
 #!/bin/sh
 set -eu
 
+base_matugen_context() {
+    cat <<'EOF'
+{"is_static":false,"is_pinned":false,"colors":{
+  "pinned_2":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "pinned_3":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "pinned_10":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "pinned_11":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_0":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_1":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_2":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_3":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_4":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_5":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_6":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_7":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_8":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_9":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_10":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_11":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_12":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_13":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_14":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}},
+  "ansi_15":{"dark":{"color":"#000000"},"default":{"color":"#000000"},"light":{"color":"#000000"}}
+}}
+EOF
+}
+
 build_tertiary_override() {
     awk -v hex="$1" -v mode="${2:-exact}" '
     function hex2dec(s,   i, c, v, n) {
@@ -83,6 +110,7 @@ build_tertiary_override() {
 
 WALLPAPER_DIR={{ joinPath .xdg_pictures_dir "wallpapers" | quote }}
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
+THEME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/matugen/themes"
 
 recursive=0
 while getopts "r" opt; do
@@ -143,10 +171,11 @@ awww img "$canonical" --filter "$filter" --transition-type none
 
 # 2. Apply theme via Matugen (static theme JSON vs. dynamic image extraction)
 if [ -n "$theme" ] && [ -f "$THEME_DIR/${theme}.json" ]; then
-    matugen color hex "#89b4fa" --import-json "$THEME_DIR/${theme}.json"
+    merged_json=$(printf '%s\n' "$(base_matugen_context)" | jq -c --slurpfile t "$THEME_DIR/${theme}.json" '. * $t[0]')
+    matugen color hex "#89b4fa" --import-json-string "$merged_json"
 elif [ -n "$accent" ]; then
-    override_json=$(build_tertiary_override "$accent" "$accent_type")
-    matugen image -t "$type" --source-color-index "$index" --import-json-string "$override_json" "$canonical"
+    merged_json=$(printf '%s\n%s\n' "$(base_matugen_context)" "$(build_tertiary_override "$accent" "$accent_type")" | jq -cs '.[0] * .[1]')
+    matugen image -t "$type" --source-color-index "$index" --import-json-string "$merged_json" "$canonical"
 else
-    matugen image -t "$type" --source-color-index "$index" --import-json-string '{"is_pinned":false}' "$canonical"
+    matugen image -t "$type" --source-color-index "$index" --import-json-string "$(base_matugen_context)" "$canonical"
 fi
