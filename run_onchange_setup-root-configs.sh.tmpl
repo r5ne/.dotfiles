@@ -99,3 +99,16 @@ START_CHARGE_THRESH_BAT0=75
 STOP_CHARGE_THRESH_BAT0=80
 EOF
 {{- end }}
+
+{{- if eq .host "pc" }}
+sudoinstall /etc/udev/rules.d/70-opentabletdriver.rules << EOF
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="056a", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="056a", TAG+="uaccess"
+EOF
+sudoinstall /etc/udev/rules.d/70-sayodevice.rules << EOF
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="8089", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="8089", TAG+="uaccess"
+EOF
+sudo udevadm control --reload-rules && sudo udevadm trigger
+{{- end }}
