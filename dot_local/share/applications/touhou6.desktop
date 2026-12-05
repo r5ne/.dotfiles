@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=東方紅魔郷　～ the Embodiment of Scarlet Devil
+Comment=6th Fire Curtain Shooting Game by Shrine Maiden.
+GenericName=Game launch script
+Keywords=Touhou 6: the Embodiment of Scarlet Devil;Touhou 6: EoSD;2h 6: EoSD;Bullet hell;Shmup;Shoot-em-up;
+Exec=touhou6
+Terminal=false
+Categories=Game;
