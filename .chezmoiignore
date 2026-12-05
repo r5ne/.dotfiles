@@ -12,7 +12,7 @@ setup-deps/
 
 .local/bin/scripts/*digikam*
 .local/bin/scripts/*printer-scan.sh*
-.local/bin/*touhou6*
+.local/bin/*touhou*
 
 .local/share/applications/*Bloons\ TD\ 6*
 .local/share/applications/*Dead\ Cells*
@@ -35,4 +35,5 @@ setup-deps/
 .local/share/applications/*Minecraft*
 .local/share/applications/*Portal*
 .local/share/applications/*Mindustry*
+.local/share/applications/*Touhou*
 {{- end }}
