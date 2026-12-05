@@ -46,6 +46,7 @@ ebook-reader = [
 [open]
 prepend_rules = [
     # filetypes
+    { url = "*.{osz,osk}", use = [ "open", "reveal", "extract" ] },
     { url = "*.xcf", use = "edit-image" },
     { url = "*.ase*", use = "edit-image-pixel" },
     { url = "*.png", use = [ "view-image", "edit-image", "edit-image-pixel", "edit-image-pixel-model" ] },
