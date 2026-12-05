@@ -101,11 +101,13 @@ EOF
 {{- end }}
 
 {{- if eq .host "pc" }}
+msg "Granting OpenTabletDriver the appropriate udev rules to access drawing tablet devices."
 sudoinstall /etc/udev/rules.d/70-opentabletdriver.rules << EOF
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="056a", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTRS{idVendor}=="056a", TAG+="uaccess"
 EOF
+msg "Granting Sayodevice keypads the appropriate udev rules to function."
 sudoinstall /etc/udev/rules.d/70-sayodevice.rules << EOF
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="8089", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTRS{idVendor}=="8089", TAG+="uaccess"
