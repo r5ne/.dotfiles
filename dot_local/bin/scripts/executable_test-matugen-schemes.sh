@@ -125,8 +125,8 @@ if [ "${1:-}" = "--apply" ]; then
     awww img "$canonical" --filter "$filter" --transition-type none >/dev/null 2>&1
 
     if [ -n "$accent" ]; then
-        override_json=$(build_tertiary_override "$accent" "$accent_type")
-        matugen image -t "$type" --source-color-index "$index" --import-json-string "$override_json" "$canonical"
+        merged_json=$(printf '%s\n%s\n' "$(base_matugen_context)" "$(build_tertiary_override "$accent" "$accent_type")" | jq -cs '.[0] * .[1]')
+        matugen image -t "$type" --source-color-index "$index" --import-json-string "$merged_json" "$canonical"
     else
         matugen image -t "$type" --source-color-index "$index" --import-json-string "$(base_matugen_context)" "$canonical"
     fi
@@ -244,7 +244,7 @@ case "$canonical" in *pixel*|*Pixel*) init_filter="Nearest" ;; esac
 [ -f "${canonical}.meta" ] && . "${canonical}.meta"
 
 printf '%s\n' "${filter:-$init_filter}" > "$state_dir/filter"
-printf '%s\n' "${accent_type:-scheme-tonal-spot}" > "$state_dir/accent_type"
+printf '%s\n' "${accent_type:-exact}" > "$state_dir/accent_type"
 [ -n "${accent:-}" ] && printf '%s\n' "$accent" > "$state_dir/accent"
 
 # Extract up to 5 candidate colors (indices 0..4) from Matugen
