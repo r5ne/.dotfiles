@@ -1,6 +1,0 @@
-# history options
-export HISTFILE="${XDG_STATE_HOME}/bash/history"
-
-if [ -n "$APPTAINER_NAME" ] && [ -f "$HOME/projects/introduction-to-robotics/coursework/devel/setup.bash" ]; then
-    source "$HOME/projects/introduction-to-robotics/coursework/devel/setup.bash"
-fi
