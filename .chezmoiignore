@@ -5,6 +5,7 @@ setup-deps/
 .config/udiskie/
 .config/librewolf/
 .config/alsoft*
+.config/gpu-screen-recorder/
 
 .config/matugen/templates/discord*
 .config/matugen/templates/prismlauncher.json*
@@ -39,6 +40,22 @@ setup-deps/
 {{- end }}
 
 {{- if eq .host "server" -}}
-.config/*
+.config/btop/
+.config/foot/
+.config/fsel/
+.config/lazygit/
+.config/matugen/
+.config/mise/
+.config/niri/
+.config/nvim/
+.config/qt5ct/
+.config/udiskie/
+.config/waybar/
+.config/xdg-desktop-portal*
+.config/mimeapps.list*
+.config/user-dirs.dirs*
+
 .local/*
+{{- else -}}
+.config/vim/
 {{- end -}}
