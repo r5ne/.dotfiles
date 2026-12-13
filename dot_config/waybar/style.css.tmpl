@@ -6,8 +6,8 @@
     border: none;
     border-radius: 0;
 
-    font-family: {{ index .waybar .host "font-family" }};
-    font-size: {{ index .waybar .host "font-size" }}px;
+    font-family: {{ index .waybar .device "font-family" }};
+    font-size: {{ index .waybar .device "font-size" }}px;
 }
 
 window#waybar {
@@ -15,23 +15,23 @@ window#waybar {
 }
 
 window#waybar > box {
-    border-radius: {{ index .waybar .host "border-radius" }}px;
-    margin: 0px {{ index .waybar .host "margin-x" }}px {{ index .waybar .host "margin-y" }}px {{ index .waybar .host "margin-x" }}px;
+    border-radius: {{ index .waybar .device "border-radius" }}px;
+    margin: 0px {{ index .waybar .device "margin-x" }}px {{ index .waybar .device "margin-y" }}px {{ index .waybar .device "margin-x" }}px;
     background-color: alpha(@background, 0.85);
 }
 
 .modules-left {
-    margin-left: {{ index .waybar .host "modules-margin" }}px;
+    margin-left: {{ index .waybar .device "modules-margin" }}px;
 }
 
 .modules-center {
-    border-left: {{ index .waybar .host "center-border-width" }}px{{ if eq .device "laptop" }} solid alpha(@primary, 0.2){{ end }};
-    border-right: {{ index .waybar .host "center-border-width" }}px{{ if eq .device "laptop" }} solid alpha(@primary, 0.2){{ end }};
-    padding: 0 {{ index .waybar .host "center-padding" }}px;
+    border-left: {{ index .waybar .device "center-border-width" }}px{{ if eq .device "laptop" }} solid alpha(@primary, 0.2){{ end }};
+    border-right: {{ index .waybar .device "center-border-width" }}px{{ if eq .device "laptop" }} solid alpha(@primary, 0.2){{ end }};
+    padding: 0 {{ index .waybar .device "center-padding" }}px;
 }
 
 .modules-right {
-    margin-right: {{ index .waybar .host "modules-margin" }}px;
+    margin-right: {{ index .waybar .device "modules-margin" }}px;
 }
 
 #battery,
@@ -43,5 +43,5 @@ window#waybar > box {
 #disk,
 #wireplumber {
     min-width: 2px;
-    margin: 0 {{ index .waybar .host "modules-separator-margin" }}px;
+    margin: 0 {{ index .waybar .device "modules-separator-margin" }}px;
 }
