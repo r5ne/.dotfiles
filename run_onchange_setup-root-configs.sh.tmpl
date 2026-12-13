@@ -114,3 +114,14 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="8089", TAG+="uaccess"
 EOF
 sudo udevadm control --reload-rules && sudo udevadm trigger
 {{- end }}
+
+{{- if eq .host "server" }}
+msg "Creating a shared bridge network for sablier & traefik"
+sudoinstall /etc/containers/systemd/proxy.network << EOF
+[Unit]
+Description=Reverse Proxy Internal Network
+
+[Network]
+NetworkName=proxy
+EOF
+{{- end }}
