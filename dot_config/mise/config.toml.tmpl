@@ -1,6 +1,6 @@
 [tools]
 # For programming
-java = ["temurin"{{ if eq .host "pc" }}, "temurin-25", "temurin-21"{{ end }}]
+java = ["temurin"{{ if eq .host "home" }}, "temurin-25", "temurin-21"{{ end }}]
 python = "latest"
 scala = "latest"
 
@@ -9,7 +9,7 @@ superhtml = "latest"
 uv = "latest"
 coursier = "latest"
 
-{{- if eq .host "pc" }}
+{{- if eq .host "home" }}
 
 # Minecraft speedrunning
 # Must be specified in the corresponding minecraft instance

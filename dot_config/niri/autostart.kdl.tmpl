@@ -19,7 +19,7 @@ window-rule {
 spawn-sh-at-startup "waybar"
 spawn-at-startup "awww-daemon"
 
-{{- if eq .host "pc" }}
+{{- if eq .host "home" }}
 // Device automounting
 spawn-sh-at-startup "udiskie"
 {{- end }}

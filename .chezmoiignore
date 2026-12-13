@@ -1,6 +1,6 @@
 setup-deps/
 
-{{- if ne .host "pc" }}
+{{- if ne .host "home" }}
 .config/waywall/
 .config/udiskie/
 .config/librewolf/
@@ -37,3 +37,8 @@ setup-deps/
 .local/share/applications/*Mindustry*
 .local/share/applications/*Touhou*
 {{- end }}
+
+{{- if eq .host "server" -}}
+.config/*
+.local/*
+{{- end -}}

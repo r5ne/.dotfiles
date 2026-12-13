@@ -17,10 +17,10 @@
         "clock",
     ],
     "modules-right": [
-        {{ if eq .host "pc" }}"cava",{{ end }}
+        {{ if eq .device "pc" }}"cava",{{ end }}
         "wireplumber",
         "network",
-        {{ if eq .host "laptop" }}"battery",{{ end }}
+        {{ if eq .device "laptop" }}"battery",{{ end }}
     ],
 
     // Module config

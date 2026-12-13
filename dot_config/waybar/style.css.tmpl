@@ -25,8 +25,8 @@ window#waybar > box {
 }
 
 .modules-center {
-    border-left: {{ index .waybar .host "center-border-width" }}px{{ if eq .host "laptop" }} solid alpha(@primary, 0.2){{ end }};
-    border-right: {{ index .waybar .host "center-border-width" }}px{{ if eq .host "laptop" }} solid alpha(@primary, 0.2){{ end }};
+    border-left: {{ index .waybar .host "center-border-width" }}px{{ if eq .device "laptop" }} solid alpha(@primary, 0.2){{ end }};
+    border-right: {{ index .waybar .host "center-border-width" }}px{{ if eq .device "laptop" }} solid alpha(@primary, 0.2){{ end }};
     padding: 0 {{ index .waybar .host "center-padding" }}px;
 }
 

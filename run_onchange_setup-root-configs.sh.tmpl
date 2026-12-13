@@ -22,7 +22,7 @@ sudoinstall "/etc/systemd/system/getty@tty1.service.d/override.conf" << EOF
 # Override the default ExecStart parameters
 ExecStart=
 # Use agetty to automatically login in the tty1 virtual console
-ExecStart=-/usr/bin/agetty {{ if eq .host "pc" }}--autologin {{ .chezmoi.username }}{{ else }}-o '-- {{ .chezmoi.username }}' --skip-login{{ end }} --noclear --noreset - "${TERM}"
+ExecStart=-/usr/bin/agetty {{ if or (eq .device "pc") (eq .host "server") }}--autologin {{ .chezmoi.username }}{{ else }}-o '-- {{ .chezmoi.username }}' --skip-login{{ end }} --noclear --noreset - "${TERM}"
 EOF
 
 msg "Replacing bash with dash."
@@ -86,21 +86,21 @@ DNS=1.1.1.1#one.one.one.one 1.0.0.1#one.one.one.one 2606:4700:4700::1111#one.one
 FallbackDNS=9.9.9.9#dns.quad9.net 149.112.112.112#dns.quad9.net 2620:fe::fe#dns.quad9.net 2620:fe::9#dns.quad9.net
 EOF
 
-{{- if eq .host "laptop" }}
+{{- if and (eq .device "laptop") (ne .host "server") }}
 msg "Adding tlp overrides."
 sudoinstall /etc/tlp.d/00-enable-wifi-at-startup.conf << EOF
 DEVICES_TO_ENABLE_ON_STARTUP="wifi"
 EOF
 sudoinstall /etc/tlp.d/01-battery-charge-threshold.conf << EOF
-# Only start charging again once at 75% battery
-# (so charge doesn't constantly fluctuate from 79-80%)
-START_CHARGE_THRESH_BAT0=75
-# Cap maximum charge at 80
-STOP_CHARGE_THRESH_BAT0=80
+# Only start charging again once at {{ if ne .host "server" }}75%{{ else }}45%{{ end }} battery
+# (so charge doesn't constantly fluctuate from {{ if ne .host "server" }}79-80%{{ else }}49-50%{{ end }})
+START_CHARGE_THRESH_BAT0={{ if ne .host "server" }}75{{ else }}45{{ end }}
+# Cap maximum charge at {{ if ne .host "server" }}80{{ else }}50{{ end }}
+STOP_CHARGE_THRESH_BAT0={{ if ne .host "server" }}80{{ else }}50{{ end }}
 EOF
 {{- end }}
 
-{{- if eq .host "pc" }}
+{{- if eq .host "home" }}
 msg "Granting OpenTabletDriver the appropriate udev rules to access drawing tablet devices."
 sudoinstall /etc/udev/rules.d/70-opentabletdriver.rules << EOF
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

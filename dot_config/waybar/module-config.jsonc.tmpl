@@ -1,6 +1,6 @@
 {
     "cpu": {
-        "interval": {{ if eq .host "laptop" }}20{{ else }}10{{ end }},
+        "interval": {{ if eq .device "laptop" }}20{{ else }}10{{ end }},
         "format": "{usage}% CPU usage",
     },
     "memory": {
@@ -10,7 +10,7 @@
     },
     "disk": {
         "interval": 120,
-        {{ if eq .host "pc" }}"path": "/",{{ end }}
+        {{ if eq .device "pc" }}"path": "/",{{ end }}
         "format": "{specific_used:<0.1f} GB ({percentage_used}%) used on {path}",
         "unit": "GB",
     },
@@ -42,7 +42,7 @@
         "spacing": 1,
         "on-click": "impala",
     },
-    {{- if eq .host "pc" }}
+    {{- if eq .device "pc" }}
     "cava": {
         "cava_config": "$XDG_CONFIG_HOME/cava/waybar_raw.conf",
         "input_delay": 2,
@@ -51,7 +51,7 @@
                    "on-click-right": "mode"
                    }
     },
-    {{- else if eq .host "laptop" }}
+    {{- else if eq .device "laptop" }}
     "battery": {
         "format": "{capacity}% battery",
         "format-charging": "{capacity}% charging",

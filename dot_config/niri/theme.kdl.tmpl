@@ -1,5 +1,5 @@
 layout {
-    gaps {{ if eq .host "laptop" }}15{{ else if eq .host "pc" }}20{{ end }}
+    gaps {{ if eq .device "laptop" }}15{{ else }}20{{ end }}
     center-focused-column "never"
 
     // The widths that "switch-preset-column-width" toggles between.
@@ -36,10 +36,10 @@ layout {
 prefer-no-csd
 
 animations {
-    {{- if eq .host "laptop" }}
+    {{- if eq .device "laptop" }}
     // Disable all animations for performance
     off
-    {{- else if eq .host "pc" }}
+    {{- else }}
     // Disable workspace switching animations (keep the rest default)
     workspace-switch {
         off

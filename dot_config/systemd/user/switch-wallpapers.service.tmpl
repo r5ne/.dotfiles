@@ -3,5 +3,5 @@ Description=Switch wallpaper & regenerate Matugen theme
 
 [Service]
 Type=oneshot
-ExecStart=%h/.local/bin/scripts/set-wallpaper.sh -r "{{ joinPath .xdg_pictures_dir "wallpapers" }}{{ if eq .host "laptop" }}/in-public{{ end }}"
+ExecStart=%h/.local/bin/scripts/set-wallpaper.sh -r "{{ joinPath .xdg_pictures_dir "wallpapers" }}{{ if eq .host "work" }}/in-public{{ end }}"
 
