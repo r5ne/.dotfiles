@@ -1,7 +1,9 @@
 {{- /* Variables to prompt for on initial setup */ -}}
 
-{{- $choices := list "pc" "laptop" -}}
-{{- $host := promptChoiceOnce . "host" "What type of machine is this?" $choices -}}
+{{- $device_choices := list "pc" "laptop" -}}
+{{- $host_choices := list "home" "work" "server" -}}
+{{- $device := promptChoiceOnce . "host" "What type of device is this?" $device_choices -}}
+{{- $host := promptChoiceOnce . "host" "What is the purpose of your machine?" $host_choices -}}
 {{- $email := promptStringOnce . "email" "What is the email of your github account?" -}}
 {{- $username := promptStringOnce . "username" "What is the username of your github account?" -}}
 
@@ -15,15 +17,16 @@
 {{- $browser := "librewolf" -}}
 
 {{- /* Non-default (strange) overrides */ -}}
-{{- if eq $host "pc" -}}
+{{- if eq $host "home" -}}
 {{-   $xdg_music_dir = "/mnt/kingston/linux-storage/data/music" -}}
 {{-   $xdg_pictures_dir = "/mnt/kingston/linux-storage/data/pictures" -}}
 {{-   $xdg_videos_dir = "/mnt/kingston/linux-storage/data/videos" -}}
-{{- else if eq $host "laptop" -}}
+{{- else if eq $host "work" -}}
 {{-   $browser = "qutebrowser" -}}
 {{- end -}}
 
 [data]
+    device = {{ $device | quote }}
     host = {{ $host | quote }}
     email = {{ $email | quote }}
     username = {{ $username | quote }}
@@ -37,7 +40,7 @@
 
 [bitwarden]
 unlock = "auto"
-
+{{ if ne $host "server" }}
 [merge]
     command = "nvim"
     args = [
@@ -46,3 +49,4 @@ unlock = "auto"
         "{{ "{{" }} .Source {{ "}}" }}",
         "{{ "{{" }} .Target {{ "}}" }}"
     ]
+{{- end -}}
