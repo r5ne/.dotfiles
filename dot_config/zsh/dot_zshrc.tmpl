@@ -5,7 +5,7 @@
 
 # source aliases
 [ -f "$XDG_CONFIG_HOME/shell/aliases" ] && source "$XDG_CONFIG_HOME/shell/aliases"
-
+{{ if .host ne "server" }}
 # load completion
 zmodload zsh/complist
 autoload -Uz colors && colors
@@ -27,13 +27,13 @@ setopt auto_menu menu_complete # autocomplete first match
 setopt no_case_glob no_case_match # make autocomplete case-insensitive
 setopt globdots # include dotfiles
 setopt interactive_comments # allow comments
-
+{{ end }}
 # history opts
 setopt append_history share_history # share_history includes inc_append_history
 HISTSIZE=1000000
 SAVEHIST=1000000
 HISTFILE="$XDG_CACHE_HOME/zsh_history" # move histfile to cache
-
+{{ if .host ne "server" }}
 # set up prompt
 fpath+=("$ZDOTDIR/pure") # must load prompt path before loading promptinit
 autoload -Uz promptinit && promptinit
@@ -51,7 +51,7 @@ eval "$(mise activate zsh)"
 # setopt prompt_subst # allow expanding environment variables in the prompt
 # zstyle ':vcs_info:git*' formats ' [%b]'
 # PROMPT='%~%f%F{yellow}${vcs_info_msg_0_}%f%(?.%F{white} $%f.%F{red} $%f) '
-
+{{ end }}
 # keybinds
 bindkey "^a" beginning-of-line
 bindkey "^e" end-of-line
@@ -63,10 +63,10 @@ bindkey "^H" backward-kill-word
 
 bindkey "^J" history-search-forward
 bindkey "^K" history-search-backward
-
+{{ if .host ne "server" }}
 # syntax highlighting via zsh-patina
 # must be at the bottom of the file
 eval "$(zsh-patina activate)"
-
+{{ end }}
 # Uncomment along with the line near the top of the file to profile shell startup time
 # zprof
