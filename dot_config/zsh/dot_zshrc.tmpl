@@ -67,6 +67,12 @@ bindkey "^K" history-search-backward
 # syntax highlighting via zsh-patina
 # must be at the bottom of the file
 eval "$(zsh-patina activate)"
-{{ end }}
+{{- end }}
+{{ if eq .host "server" }}
+if [[ -z "$XDG_RUNTIME_DIR" && -d "/run/user/$UID" ]]; then
+  export XDG_RUNTIME_DIR="/run/user/$UID"
+  export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+fi
+{{- end }}
 # Uncomment along with the line near the top of the file to profile shell startup time
 # zprof
