@@ -1,0 +1,14 @@
+provider:
+  name: systemd
+
+server:
+  port: 10000
+
+sessions:
+  default-duration: 10m
+  expiration-interval: 20s
+
+strategy:
+  dynamic:
+    show-details-by-default: true
+    default-theme: hacker-terminal
