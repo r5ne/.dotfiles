@@ -55,8 +55,12 @@ setup-deps/
 .config/xdg-desktop-portal*
 .config/mimeapps.list*
 .config/user-dirs.dirs*
+.config/pipewire/pipewire-pulse.conf.d/*10-pioneer-tunnel.conf*
 
 .local/*
 {{- else -}}
 .config/vim/
+.config/systemd/user/*librespot*
+.config/wireplumber/wireplumber.conf.d/*50-bluez-volume.conf*
+.config/pipewire/pipewire-pulse.conf.d/*10-network.conf*
 {{- end -}}
