@@ -18,7 +18,7 @@ vim.api.nvim_set_hl(0, 'Normal', { bg = 'none', ctermbg = 'none' })
 -- highlight yanked text
 vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function()
-    vim.highlight.on_yank({
+    vim.hl.hl_op({
       higroup = 'IncSearch',
     })
   end,
