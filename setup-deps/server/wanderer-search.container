@@ -1,0 +1,32 @@
+[Unit]
+Description=Wanderer Search
+
+[Container]
+ContainerName=wanderer-search
+Image=docker.io/getmeili/meilisearch:v1.36.0
+
+Network=wanderer.network
+NetworkAlias=search
+
+Volume=/srv/wanderer/data.ms:/meili_data/data.ms
+
+EnvironmentFile=/etc/containers/systemd/wanderer.env
+Environment=MEILI_NO_ANALYTICS=true
+
+
+Notify=healthy
+HealthCmd=curl --fail http://localhost:7700/health || exit 1
+HealthInterval=15s
+HealthRetries=10
+HealthStartPeriod=20s
+HealthTimeout=10s
+
+[X-Sablier]
+Enable=true
+Group=wanderer
+
+[Service]
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+[Unit]
+Description=Wanderer Web Frontend
+After=wanderer-search.service wanderer-db.service
+Requires=wanderer-search.service wanderer-db.service
+
+[Container]
+ContainerName=wanderer-web
+Image=docker.io/flomp/wanderer-web:latest
+
+Network=wanderer.network
+Network=proxy.network
+
+Volume=/srv/wanderer/uploads:/app/uploads
+
+EnvironmentFile=/etc/containers/systemd/wanderer.env
+Environment=BODY_SIZE_LIMIT=Infinity
+Environment=PUBLIC_POCKETBASE_URL=http://db:8090
+Environment=PUBLIC_DISABLE_SIGNUP=false
+Environment=UPLOAD_FOLDER=/app/uploads
+Environment=OVERPASS_API_URL=https://overpass-api.de
+Environment=VALHALLA_URL=https://valhalla1.openstreetmap.de
+Environment=NOMINATIM_URL=https://nominatim.openstreetmap.org
+Environment=PUBLIC_MAP_MAX_POLYLINES=100
+
+Notify=healthy
+HealthCmd=curl --fail http://localhost:3000/ || exit 1
+HealthInterval=15s
+HealthRetries=10
+HealthStartPeriod=20s
+HealthTimeout=10s
+
+[X-Sablier]
+Enable=true
+Group=wanderer
+
+[Service]
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

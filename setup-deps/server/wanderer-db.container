@@ -1,0 +1,32 @@
+[Unit]
+Description=Wanderer PocketBase Database
+After=wanderer-search.service
+Requires=wanderer-search.service
+
+[Container]
+ContainerName=wanderer-db
+Image=docker.io/flomp/wanderer-db:latest
+
+Network=wanderer.network
+NetworkAlias=db
+
+Volume=/srv/wanderer/pb_data:/pb_data
+
+EnvironmentFile=/etc/containers/systemd/wanderer.env
+
+Notify=healthy
+HealthCmd=CMD /curl --fail http://localhost:8090/health
+HealthInterval=15s
+HealthRetries=10
+HealthStartPeriod=20s
+HealthTimeout=10s
+
+[X-Sablier]
+Enable=true
+Group=wanderer
+
+[Service]
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target
