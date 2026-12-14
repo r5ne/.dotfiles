@@ -116,13 +116,6 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 {{- end }}
 
 {{- if eq .host "server" }}
-msg "Creating a shared bridge network for sablier & traefik"
-sudoinstall /etc/containers/systemd/proxy.network << EOF
-[Unit]
-Description=Reverse Proxy Internal Network
-
-[Network]
-NetworkName=proxy
 msg "Setting up dnsmasq hosts"
 sudoinstall /etc/hosts.dnsmasq << EOF
 192.168.1.228  wanderer.home immich.home paperless.home
