@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Exits the script if a variable is unset or a pipe fails
-set -euo pipefail
+set -eu
 # Prompts to elevate prividges (so that future sudo calls don't require a password every time)
 sudo --validate
 
@@ -123,5 +123,40 @@ Description=Reverse Proxy Internal Network
 
 [Network]
 NetworkName=proxy
+msg "Setting up dnsmasq hosts"
+sudoinstall /etc/hosts.dnsmasq << EOF
+192.168.1.228  wanderer.home immich.home paperless.home
+100.95.129.13  wanderer.home immich.home paperless.home
+EOF
+msg "Adding dnsmasq config"
+sudoinstall /etc/dnsmasq.conf << EOF
+# Bind only to real network interfaces (avoid colliding with systemd-resolved on 127.0.0.53:53)
+# and dynamically attach to tailscale0 even if Tailscale connects after boot:
+bind-dynamic
+interface=wlan0
+interface=tailscale0
+
+# Return 192.168.1.228 to LAN queries (wlan0) and 100.x.y.z to Tailscale queries (tailscale0):
+no-hosts
+addn-hosts=/etc/hosts.dnsmasq
+# Filter the DNS answer to match the subnet of the interface (wlan0 vs. tailscale0) that received the query.
+localise-queries
+
+# Never leak .home or private reverse-DNS queries to public upstream DNS
+domain-needed
+bogus-priv
+local=/home/
+
+# Ignore /etc/resolv.conf
+no-resolv
+# Forward queries to cloudflare
+server=1.1.1.1
+# Cloudflare redundancy fallback
+server=1.0.0.1
+# Fallback to Quad9
+server=9.9.9.9
+
+# ~50KB of DNS RAM
+cache-size=1000
 EOF
 {{- end }}
