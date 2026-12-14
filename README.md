@@ -26,6 +26,10 @@ Any configs not mentioned are self-explanatory (generic theme/behaviour config).
 │   │   └── config.toml.tmpl  
 │   ├── npm  
 │   │   └── npmrc - XDG compliancy config  
+│   ├── pipewire  
+│   │   └── pipewire-pulse.conf.d  
+│   │       └── 10-pioneer-tunnel.conf - Exposes my home server connected to my Pioneer
+│   │           receiver as a valid sink  
 │   ├── python  
 │   │   └── pythonrc.py - XDG compliancy script  
 │   ├── qt5ct  
