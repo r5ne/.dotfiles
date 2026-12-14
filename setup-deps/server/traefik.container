@@ -1,0 +1,39 @@
+[Unit]
+Description=Reverse Proxy
+# Start sablier if not started yet
+Wants=network-online.target sablier.service
+# Wait for network & sablier before starting
+After=network-online.target sablier.service
+After=local-fs.target
+
+[Container]
+ContainerName=traefik
+Image=docker.io/library/traefik:v3
+# v3 = newest Traefik 3.x: auto-updates stay on, but never a jump to a new major version with breaking changes.
+AutoUpdate=registry
+
+Environment=TZ=Europe/London
+
+Volume=/etc/traefik:/etc/traefik:ro
+Tmpfs=/plugins-storage
+
+# Shared network with every web app (they join it with Network=proxy.network).
+Network=proxy.network
+
+# Map host :80 to container :80
+PublishPort=80:80
+
+# Hardening: no root privileges beyond binding its own ports, read-only filesystem
+NoNewPrivileges=true
+DropCapability=ALL
+AddCapability=NET_BIND_SERVICE
+ReadOnly=true
+
+# For --health-cmd checks
+HealthCmd=traefik healthcheck --ping
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
