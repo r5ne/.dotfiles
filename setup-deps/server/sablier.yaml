@@ -10,5 +10,6 @@ sessions:
 
 strategy:
   dynamic:
+    custom-themes-path: /home/r5ne/.config/sablier/themes
     show-details-by-default: true
-    default-theme: hacker-terminal
+    default-theme: touhou
