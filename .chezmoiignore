@@ -61,6 +61,7 @@ setup-deps/
 .local/*
 {{- else -}}
 .config/vim/
+.config/sablier/
 .config/systemd/user/*librespot*
 .config/wireplumber/wireplumber.conf.d/*50-bluez-volume.conf*
 .config/pipewire/pipewire-pulse.conf.d/*10-network.conf*
