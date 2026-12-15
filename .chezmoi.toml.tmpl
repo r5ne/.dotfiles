@@ -2,7 +2,7 @@
 
 {{- $device_choices := list "pc" "laptop" -}}
 {{- $host_choices := list "home" "work" "server" -}}
-{{- $device := promptChoiceOnce . "host" "What type of device is this?" $device_choices -}}
+{{- $device := promptChoiceOnce . "device" "What type of device is this?" $device_choices -}}
 {{- $host := promptChoiceOnce . "host" "What is the purpose of your machine?" $host_choices -}}
 {{- $email := promptStringOnce . "email" "What is the email of your github account?" -}}
 {{- $username := promptStringOnce . "username" "What is the username of your github account?" -}}
