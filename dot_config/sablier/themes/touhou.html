@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="robots" content="noindex, nofollow" />
@@ -14,7 +14,29 @@
             --fg: #F5F2EB;
             --muted: #C4BEB2;
             --accent: #D94E67;
+
+            /* Dark-theme defaults */
             --shadow: rgba(0, 0, 0, 0.92);
+            --success: #ffffff;
+            --error: #c3c3c3;
+            --hud-bg: rgba(10, 14, 20, 0.72);
+            --logo-glow: 0 0 14px var(--accent);
+            --watermark-mix: 36%;
+            --pattern-blend: screen;
+            --pattern-filter: none;
+            --pattern-opacity: 0.04;
+        }
+
+        :root[data-theme="light"] {
+            --shadow: rgba(255, 255, 255, 0.88);
+            --success: #000000;
+            --error: #2f2f2f;
+            --hud-bg: rgba(255, 255, 255, 0.78);
+            --logo-glow: 0 0 10px color-mix(in srgb, var(--accent) 42%, transparent);
+            --watermark-mix: 44%;
+            --pattern-blend: multiply;
+            --pattern-filter: invert(1);
+            --pattern-opacity: 0.045;
         }
 
         * { box-sizing: border-box; }
@@ -27,55 +49,29 @@
             background-color: var(--bg);
             color: var(--fg);
             font-family: 'Crimson Pro', 'Times New Roman', Georgia, serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* Optional Deltarune / Touhou mirrored afterimage background */
-        .bg-stage {
+        /* Subtle static background texture (adapts between dark and light themes) */
+        .bg-pattern {
             position: fixed;
             inset: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            mix-blend-mode: var(--pattern-blend);
+            filter: var(--pattern-filter);
+            opacity: var(--pattern-opacity);
             pointer-events: none;
             z-index: 0;
-            overflow: hidden;
         }
 
-        .bg-layer {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 85vmax;
-            height: 85vmax;
-            object-fit: contain;
-            mix-blend-mode: screen; /* Makes pure black backgrounds transparent */
-            opacity: 0.08;
-            transform: translate(-50%, -50%);
-            animation: drift-cw 48s linear infinite;
-        }
-
-        .bg-layer.mirror {
-            opacity: 0.05;
-            animation: drift-ccw 64s linear infinite;
-        }
-
-        @keyframes drift-cw {
-            from { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
-            50%  { transform: translate(-50%, -50%) rotate(180deg) scale(1.06); }
-            to   { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
-        }
-
-        @keyframes drift-ccw {
-            from { transform: translate(-50%, -50%) scaleX(-1) rotate(0deg) scale(1.08); }
-            50%  { transform: translate(-50%, -50%) scaleX(-1) rotate(-180deg) scale(1); }
-            to   { transform: translate(-50%, -50%) scaleX(-1) rotate(-360deg) scale(1.08); }
-        }
-
-        /* Center-right character art: 3/4 viewport height, bounded to right 2/3 of screen */
+        /* Center-right character art: vertical images use full height, wide images cap at 50vw */
         .portrait-wrap {
             position: fixed;
             right: 3vw;
             top: 50%;
             transform: translateY(-50%);
-            height: 75vh;
-            max-width: 62vw;
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -84,12 +80,15 @@
         }
 
         .portrait {
-            height: 100%;
+            display: block;
             width: auto;
-            max-width: 100%;
-            object-fit: contain;
-            -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 50%, #000 70%, transparent 100%);
-            mask-image: radial-gradient(ellipse 84% 88% at 50% 50%, #000 70%, transparent 100%);
+            height: auto;
+            max-height: 90vh;
+            max-width: 50vw;
+            min-height: 70vh;
+            opacity: 0.88;
+            -webkit-mask-image: radial-gradient(ellipse 82% 86% at 50% 50%, #000 54%, transparent 97%);
+            mask-image: radial-gradient(ellipse 82% 86% at 50% 50%, #000 54%, transparent 97%);
         }
 
         .portrait[hidden] {
@@ -112,7 +111,7 @@
 
         .line-main {
             margin: 0 0 0.45em 0;
-            font-size: clamp(18px, 2.1vw, 28px);
+            font-size: clamp(18px, 2.5vw, 34px);
             font-weight: 600;
             line-height: 1.3;
             letter-spacing: 0.02em;
@@ -120,7 +119,7 @@
 
         .line-sub {
             margin: 0 0 1em 0;
-            font-size: clamp(14px, 1.45vw, 20px);
+            font-size: clamp(14px, 1.7vw, 25px);
             color: var(--muted);
             line-height: 1.4;
         }
@@ -149,10 +148,11 @@
         .details .value {
             font-family: 'Lucida Console', 'Courier New', monospace;
             font-size: 0.9em;
+            font-weight: 600;
         }
 
-        .details .value.error { color: #c3c3c3; }
-        .details .value.success { color: #ffffff; }
+        .details .value.error { color: var(--error); }
+        .details .value.success { color: var(--success); }
 
         /* Bottom-right overlapping watermark logo */
         .brand-corner {
@@ -194,8 +194,8 @@
             letter-spacing: 0.06em;
             color: var(--fg);
             text-shadow:
-                0 0 14px var(--accent),
-                2px 2px 4px var(--shadow);
+                var(--logo-glow),
+                0 1px 2px var(--shadow);
         }
 
         .logo-watermark {
@@ -207,25 +207,70 @@
             font-size: clamp(28px, 3.6vw, 68px);
             letter-spacing: 0.14em;
             color: var(--fg);
-            opacity: 0.24;
+            color: color-mix(in oklch, var(--fg) var(--watermark-mix), transparent);
+        }
+
+        /* Only visible when cycling presets with arrow keys or ?preview=1 */
+        .preview-hud {
+            position: fixed;
+            top: 14px;
+            left: 16px;
+            z-index: 10;
+            padding: 4px 10px;
+            border: 1px solid var(--accent);
+            background: var(--hud-bg);
+            backdrop-filter: blur(4px);
+            color: var(--fg);
+            font-family: monospace;
+            font-size: 12px;
+            pointer-events: none;
         }
 
         @media (max-width: 768px) {
-            .portrait-wrap { height: 55vh; max-width: 85vw; opacity: 0.55; }
+            .portrait { max-height: 55vh; max-width: 85vw; opacity: 0.55; }
             .stage-text { max-width: 90vw; bottom: 16vh; }
         }
     </style>
 </head>
 <body>
-    <!-- Uncomment once you drop a dark-background sigil/pattern into themes/imgs/bg.png:
-    <div class="bg-stage">
-        <img class="bg-layer" src="imgs/bg.png" alt="" />
-        <img class="bg-layer mirror" src="imgs/bg.png" alt="" />
-    </div>
+    <!-- Uncomment once you drop a white-on-black texture into themes/imgs/pattern.png:
+    <img class="bg-pattern" src="imgs/pattern.png" alt="" />
     -->
 
     <div class="portrait-wrap">
-        <img class="portrait" data-preset="0" src="imgs/jacketko.jpg" alt="Character" />
+        <img class="portrait" data-preset="jacketko" src="imgs/jacketko.jpg" alt="Character" />
+        <img class="portrait" data-preset="jacketko-1" src="imgs/jacketko-1.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-2" src="imgs/jacketko-2.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-3" src="imgs/jacketko-3.png" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-4" src="imgs/jacketko-4.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-5" src="imgs/jacketko-5.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-6" src="imgs/jacketko-6.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-7" src="imgs/jacketko-7.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-8" src="imgs/jacketko-8.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-9" src="imgs/jacketko-9.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-labelko" src="imgs/jacketko-labelko.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="jacketko-labelko-1" src="imgs/jacketko-labelko-1.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="junko" src="imgs/junko.png" alt="Character" hidden />
+        <img class="portrait" data-preset="flandre" src="imgs/flandre.png" alt="Character" hidden />
+        <img class="portrait" data-preset="mokou" src="imgs/mokou.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="mokou-1" src="imgs/mokou-1.png" alt="Character" hidden />
+        <img class="portrait" data-preset="reimu" src="imgs/reimu.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="reimu-1" src="imgs/reimu-1.png" alt="Character" hidden />
+        <img class="portrait" data-preset="reimu-2" src="imgs/reimu-2.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="kokoro" src="imgs/kokoro.png" alt="Character" hidden />
+        <img class="portrait" data-preset="tenshi" src="imgs/tenshi.png" alt="Character" hidden />
+        <img class="portrait" data-preset="marisa" src="imgs/marisa.png" alt="Character" hidden />
+        <img class="portrait" data-preset="marisa-1" src="imgs/marisa-1.png" alt="Character" hidden />
+        <img class="portrait" data-preset="marisa" src="imgs/marisa-2.png" alt="Character" hidden />
+        <img class="portrait" data-preset="koishi" src="imgs/koishi.png" alt="Character" hidden />
+        <img class="portrait" data-preset="koishi" src="imgs/koishi-1.png" alt="Character" hidden />
+        <img class="portrait" data-preset="koishi-2" src="imgs/koishi-2.png" alt="Character" hidden />
+        <img class="portrait" data-preset="koishi-3" src="imgs/koishi-3.jpg" alt="Character" hidden />
+        <img class="portrait" data-preset="satori-koishi" src="imgs/satori-koishi.png" alt="Character" hidden />
+        <img class="portrait" data-preset="satori" src="imgs/satori.png" alt="Character" hidden />
+        <img class="portrait" data-preset="labelko" src="imgs/labelko.png" alt="Character" hidden />
+        <img class="portrait" data-preset="suwako" src="imgs/suwako.png" alt="Character" hidden />
+        <img class="portrait" data-preset="reisen" src="imgs/reisen.jpg" alt="Character" hidden />
     </div>
 
     <div class="stage-text">
@@ -267,41 +312,356 @@
         </div>
     </div>
 
+    <div class="preview-hud" id="preview-hud" hidden></div>
+
     <script>
         const PALETTES = [
             {
+                id: "jacketko",
                 name: "ジャケット子",
                 bg: "#0A131A",
                 fg: "#F5F2EB",
                 muted: "#C4BEB2",
                 accent: "#D94E67"
-            }
+            },
+            {
+                id: "jacketko-1",
+                name: "ジャケット子",
+                bg: "#FCFCFC",
+                fg: "#443A44",
+                muted: "#443A44",
+                accent: "#FCFCFC"
+            },
+            {
+                id: "jacketko-2",
+                name: "ジャケット子",
+                bg: "#0D0408",
+                fg: "#FFFFFF",
+                muted: "#C3C3C3",
+                accent: "#EE1313"
+            },
+            {
+                id: "jacketko-3",
+                name: "ジャケット子",
+                bg: "#0E0B0A",
+                fg: "#FFFFFF",
+                muted: "#C3C3C3",
+                accent: "#FFFFFF"
+            },
+            {
+                id: "jacketko-4",
+                name: "ジャケット子",
+                bg: "#030224",
+                fg: "#F0D691",
+                muted: "#F0D691",
+                accent: "#DB7746"
+            },
+            {
+                id: "jacketko-5",
+                name: "ジャケット子",
+                bg: "#061C29",
+                fg: "#EEE2C8",
+                muted: "#F0D691",
+                accent: "#DB7746"
+            },
+            {
+                id: "jacketko-6",
+                name: "ジャケット子",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#7D393A",
+                accent: "#C48484"
+            },
+            {
+                id: "jacketko-7",
+                name: "ジャケット子",
+                bg: "#FFFFFD",
+                fg: "#000000",
+                muted: "#A02D00",
+                accent: "#C88B52"
+            },
+            {
+                id: "jacketko-8",
+                name: "ジャケット子",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#4C4E4D",
+                accent: "#FFFFFF"
+            },
+            {
+                id: "jacketko-9",
+                name: "ジャケット子",
+                bg: "#FFFAEA",
+                fg: "#000000",
+                muted: "#B89768",
+                accent: "#000000"
+            },
+            {
+                id: "jacketko-labelko",
+                name: "ジャケット子 と レーベル子",
+                bg: "#221C1C",
+                fg: "#EEE2C8",
+                muted: "#F0D691",
+                accent: "#DB7746"
+            },
+            {
+                id: "jacketko-labelko-1",
+                name: "ジャケット子 と レーベル子",
+                bg: "#FEFAE7",
+                fg: "#000000",
+                muted: "#CDA088",
+                accent: "#A53E26"
+            },
+            {
+                id: "flandre",
+                name: "フランドール スカーレット",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#2C2C2C",
+                accent: "#FF0000"
+            },
+            {
+                id: "junko",
+                name: "純仙 霊狐",
+                bg: "#000000",
+                fg: "#FFF5DE",
+                muted: "#FFD339",
+                accent: "#F53A01"
+            },
+            {
+                id: "mokou",
+                name: "藤原 妹紅",
+                bg: "#000000",
+                fg: "#F6ECEA",
+                muted: "#FCD5C4",
+                accent: "#FF0000"
+            },
+            {
+                id: "mokou-1",
+                name: "藤原 妹紅",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#8A4A58",
+                accent: "#CA4958"
+            },
+            {
+                id: "reimu",
+                name: "博麗 霊夢",
+                bg: "#FFFFFF",
+                fg: "#240105",
+                muted: "#8A4A58",
+                accent: "#FF0000"
+            },
+            {
+                id: "reimu-1",
+                name: "博麗 霊夢",
+                bg: "#F8F8F7",
+                fg: "#060505",
+                muted: "#E1613E",
+                accent: "#FF0000"
+            },
+            {
+                id: "reimu-2",
+                name: "博麗 霊夢",
+                bg: "#4A937F",
+                fg: "#000000",
+                muted: "#000000",
+                accent: "#000000",
+                shadow: "#00000000"
+            },
+            {
+                id: "kokoro",
+                name: "秦 こころ",
+                bg: "#000000",
+                fg: "#FFFFFF",
+                muted: "#77B59D",
+                accent: "#FFFFFF",
+            },
+            {
+                id: "tenshi",
+                name: "比那名居 天子",
+                bg: "#F6F7F5",
+                fg: "#000000",
+                muted: "#001E4C",
+                accent: "#001E4C",
+            },
+            {
+                id: "marisa",
+                name: "霧雨 魔理沙",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#333333",
+                accent: "#E8D082",
+            },
+            {
+                id: "marisa-1",
+                name: "霧雨 魔理沙",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#25142F",
+                accent: "#E8D082",
+            },
+            {
+                id: "koishi",
+                name: "古明地 こいし",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#514872",
+                accent: "#71B19F",
+            },
+            {
+                id: "koishi-2",
+                name: "古明地 こいし",
+                bg: "#DDDDDD",
+                fg: "#000000",
+                muted: "#181818",
+                accent: "#2E37ED",
+            },
+            {
+                id: "koishi-3",
+                name: "古明地 こいし",
+                bg: "#BBBBBB",
+                fg: "#000000",
+                muted: "#181818",
+                accent: "#262C3A",
+            },
+            {
+                id: "satori-koishi",
+                name: "古明地 さとり と 古明地 こいし",
+                bg: "#FFFFFF",
+                fg: "#000000",
+                muted: "#7D7D7D",
+                accent: "#E15863",
+            },
+            {
+                id: "satori",
+                name: "古明地 さとり",
+                bg: "#000000",
+                fg: "#FFFFFF",
+                muted: "#DD8270",
+                accent: "#FFFFFF",
+            },
+            {
+                id: "labelko",
+                name: "レーベル子",
+                bg: "#F8F2E7",
+                fg: "#000000",
+                muted: "#070509",
+                accent: "#B75D61",
+            },
+            {
+                id: "suwako",
+                name: "洩矢 諏訪子",
+                bg: "#E9E0CF",
+                fg: "#000000",
+                muted: "#423829",
+                accent: "#000000",
+            },
+            {
+                id: "reisen",
+                name: "鈴仙 優曇華院 イナバ",
+                bg: "#FAFAFA",
+                fg: "#000000",
+                muted: "#190D25",
+                accent: "#BA2A2B",
+            },
         ];
 
-        const portraits = document.querySelectorAll(".portrait");
-        const count = Math.min(PALETTES.length, portraits.length);
+        function isLightColor(hex) {
+            const clean = hex.replace("#", "").trim();
+            const full = clean.length === 3
+                ? clean.split("").map(c => c + c).join("")
+                : clean;
+            const num = parseInt(full, 16);
+            if (Number.isNaN(num)) return false;
+            const r = ((num >> 16) & 255) / 255;
+            const g = ((num >> 8) & 255) / 255;
+            const b = (num & 255) / 255;
+            return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 0.5;
+        }
+
+        const paletteMap = new Map(PALETTES.map(p => [p.id, p]));
+        const portraits = Array.from(document.querySelectorAll(".portrait"));
+        const count = portraits.length;
+        const params = new URLSearchParams(window.location.search);
+        const isPreview = params.has("preview") || params.has("preset") || window.location.protocol === "file:";
         const storageKey = "sablier_preset_{{ .DisplayName }}";
         const now = Date.now();
+
         let chosenIndex = Math.floor(Math.random() * count);
 
-        try {
-            const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-            if (saved && (now - saved.ts) < 15000 && saved.idx < count) {
-                chosenIndex = saved.idx;
+        if (params.has("preset")) {
+            const raw = params.get("preset");
+            const byId = portraits.findIndex(img => img.dataset.preset === raw);
+            if (byId !== -1) {
+                chosenIndex = byId;
+            } else {
+                const forced = parseInt(raw, 10);
+                if (!Number.isNaN(forced) && forced >= 0 && forced < count) {
+                    chosenIndex = forced;
+                }
             }
-            sessionStorage.setItem(storageKey, JSON.stringify({ idx: chosenIndex, ts: now }));
-        } catch (_) {}
+        } else if (!isPreview) {
+            try {
+                const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+                if (saved && (now - saved.ts) < 15000 && saved.idx < count) {
+                    chosenIndex = saved.idx;
+                }
+                sessionStorage.setItem(storageKey, JSON.stringify({ idx: chosenIndex, ts: now }));
+            } catch (_) {}
+        }
 
-        const active = PALETTES[chosenIndex];
-        const root = document.documentElement.style;
-        root.setProperty("--bg", active.bg);
-        root.setProperty("--fg", active.fg);
-        root.setProperty("--muted", active.muted);
-        root.setProperty("--accent", active.accent);
-        document.getElementById("char-watermark").textContent = active.name;
+        function applyPreset(idx, showHud = false) {
+            chosenIndex = ((idx % count) + count) % count;
+            const activeImg = portraits[chosenIndex];
+            const presetId = activeImg.dataset.preset;
+            const active = paletteMap.get(presetId) || PALETTES[0];
+            const displayName = activeImg.dataset.name || active.name;
 
-        portraits.forEach((img, idx) => {
-            img.hidden = (idx !== chosenIndex);
+            const rootEl = document.documentElement;
+            const rootStyle = rootEl.style;
+
+            rootEl.dataset.theme = isLightColor(active.bg) ? "light" : "dark";
+
+            rootStyle.setProperty("--bg", active.bg);
+            rootStyle.setProperty("--fg", active.fg);
+            rootStyle.setProperty("--muted", active.muted);
+            rootStyle.setProperty("--accent", active.accent);
+
+            // Optional per-palette overrides
+            if (active.shadow) rootStyle.setProperty("--shadow", active.shadow);
+            else rootStyle.removeProperty("--shadow");
+
+            if (active.success) rootStyle.setProperty("--success", active.success);
+            else rootStyle.removeProperty("--success");
+
+            if (active.error) rootStyle.setProperty("--error", active.error);
+            else rootStyle.removeProperty("--error");
+
+            document.getElementById("char-watermark").textContent = displayName;
+
+            portraits.forEach((img, i) => {
+                img.hidden = (i !== chosenIndex);
+            });
+
+            if (showHud) {
+                const hud = document.getElementById("preview-hud");
+                hud.textContent = `Slide [${chosenIndex + 1}/${count}] | preset="${active.id}" (${rootEl.dataset.theme}): ${displayName} (← / → to cycle)`;
+                hud.hidden = false;
+            }
+        }
+
+        applyPreset(chosenIndex, params.has("preview") || params.has("preset"));
+
+        // Freeze Sablier meta-refresh when ?preview=1 or ?preset=... is used in the URL
+        if (params.has("preview") || params.has("preset")) {
+            window.addEventListener("load", () => window.stop());
+        }
+
+        // Cycle slides live with Left / Right arrow keys
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") applyPreset(chosenIndex + 1, true);
+            if (e.key === "ArrowLeft") applyPreset(chosenIndex - 1, true);
         });
     </script>
 </body>
