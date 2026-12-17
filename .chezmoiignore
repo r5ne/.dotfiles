@@ -16,6 +16,8 @@ setup-deps/
 .local/bin/scripts/*printer-scan.sh*
 .local/bin/*touhou*
 
+.local/share/digikam/
+
 .local/share/applications/*Bloons\ TD\ 6*
 .local/share/applications/*Dead\ Cells*
 .local/share/applications/*FAITH*
@@ -39,7 +41,7 @@ setup-deps/
 .local/share/applications/*Touhou*
 {{- end }}
 
-{{- if eq .host "server" -}}
+{{- if eq .host "server" }}
 .config/btop/
 .config/foot/
 .config/fsel/
@@ -58,10 +60,11 @@ setup-deps/
 .config/pipewire/pipewire-pulse.conf.d/*10-pioneer-tunnel.conf*
 
 .local/*
-{{- else -}}
+{{- end }}
+{{- if ne .host "server" }}
 .config/vim/
 .config/sablier/
 .config/systemd/user/*librespot*
 .config/wireplumber/wireplumber.conf.d/*50-bluez-volume.conf*
 .config/pipewire/pipewire-pulse.conf.d/*10-network.conf*
-{{- end -}}
+{{ end }}
