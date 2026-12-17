@@ -20,6 +20,7 @@ setup-deps/
 .local/share/applications/*Dead\ Cells*
 .local/share/applications/*FAITH*
 .local/share/applications/*Geometry\ Dash*
+.local/share/applications/*GenshinImpact*
 .local/share/applications/*Half-Life*
 .local/share/applications/*Hollow\ Knight*
 .local/share/applications/*Magic\ Rampage*
@@ -29,8 +30,6 @@ setup-deps/
 .local/share/applications/*Team\ Fortress*
 .local/share/applications/*Terraria*
 .local/share/applications/*tModLoader*
-.local/share/applications/*osu*
-.local/share/applications/*GenshinImpact*
 .local/share/applications/*PrismLauncher*
 .local/share/applications/*twintaillauncher*
 .local/share/applications/*vencordinstaller*

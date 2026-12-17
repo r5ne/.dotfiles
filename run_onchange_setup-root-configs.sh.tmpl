@@ -100,7 +100,7 @@ STOP_CHARGE_THRESH_BAT0={{ if ne .host "server" }}80{{ else }}50{{ end }}
 EOF
 {{- end }}
 
-{{- if eq .host "home" }}
+{{- if ne .host "server" }}
 msg "Granting OpenTabletDriver the appropriate udev rules to access drawing tablet devices."
 sudoinstall /etc/udev/rules.d/70-opentabletdriver.rules << EOF
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
