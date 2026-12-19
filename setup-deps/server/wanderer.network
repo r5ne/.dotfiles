@@ -4,5 +4,5 @@ Description=Wanderer Internal Network
 [Network]
 NetworkName=wanderer
 # Isolated: containers here can't reach other container networks (incl. their published ports).
-Options=isolate=true
+Options=isolate=strict
 Label=app=wanderer
