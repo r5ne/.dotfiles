@@ -1,0 +1,11 @@
+base-url: "http://ntfy.home"
+listen-http: ":80"
+behind-proxy: true
+cache-file: "/var/lib/ntfy/cache.db"
+cache-duration: "12h"
+auth-file: "/var/lib/ntfy/auth.db"
+auth-default-access: "deny-all"
+enable-login: true
+enable-signup: false
+attachment-cache-dir: "/var/lib/ntfy/attachments"
+
