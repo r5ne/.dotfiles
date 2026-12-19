@@ -1,0 +1,8 @@
+[Unit]
+Description=Radicale Internal Network
+
+[Network]
+NetworkName=radicale
+# Isolated: containers here can't reach other container networks (incl. their published ports).
+Options=isolate=strict
+Label=app=radicale

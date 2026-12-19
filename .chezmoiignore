@@ -62,9 +62,10 @@ setup-deps/
 .local/*
 {{- end }}
 {{- if ne .host "server" }}
-.config/vim/
+.config/radicale/
 .config/sablier/
 .config/systemd/user/*librespot*
+.config/vim/
 .config/wireplumber/wireplumber.conf.d/*50-bluez-volume.conf*
 .config/pipewire/pipewire-pulse.conf.d/*10-network.conf*
 {{ end }}
