@@ -1,0 +1,8 @@
+[Unit]
+Description=ntfy Internal Network
+
+[Network]
+NetworkName=ntfy
+# Isolated: containers here can't reach other container networks (incl. their published ports).
+Options=isolate=strict
+Label=app=ntfy
