@@ -1,0 +1,26 @@
+[Unit]
+Description=Radicale CalDAV/CardDAV Server
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=radicale
+Image=ghcr.io/kozea/radicale:stable
+AutoUpdate=registry
+
+Network=proxy.network
+
+Volume=/etc/radicale:/etc/radicale:ro
+Volume=/srv/radicale:/var/lib/radicale
+
+HealthCmd=curl --fail http://localhost:5232/ || exit 1
+HealthInterval=30s
+HealthRetries=3
+HealthTimeout=10s
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
