@@ -17,8 +17,30 @@ http:
         - sablier-wanderer
       service: wanderer-svc
 
+    radicale:
+      rule: "Host(`radicale.home`)"
+      entryPoints:
+        - web
+      service: radicale-svc
+
+    ntfy:
+      rule: "Host(`ntfy.home`)"
+      entryPoints:
+        - web
+      service: ntfy-svc
+
   services:
     wanderer-svc:
       loadBalancer:
         servers:
           - url: "http://wanderer-web:3000"
+
+    radicale-svc:
+      loadBalancer:
+        servers:
+          - url: "http://radicale:5232"
+
+    ntfy-svc:
+      loadBalancer:
+        servers:
+          - url: "http://ntfy:80"
