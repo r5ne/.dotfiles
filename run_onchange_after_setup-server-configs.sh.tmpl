@@ -31,6 +31,12 @@ sudoinstall proxy.network /etc/containers/systemd/proxy.network
 sudoinstall sablier.service /etc/systemd/system/sablier.service
 sudoinstall traefik.container /etc/containers/systemd/traefik.container
 
+# Immich
+sudoinstall immich.network /etc/containers/systemd/immich.network
+sudoinstall immich-database.container /etc/containers/systemd/immich-database.container
+sudoinstall immich-redis.container /etc/containers/systemd/immich-redis.container
+sudoinstall immich-server.container /etc/containers/systemd/immich-server.container
+
 # Wanderer
 sudoinstall wanderer.network /etc/containers/systemd/wanderer.network
 sudoinstall wanderer-search.container /etc/containers/systemd/wanderer-search.container
