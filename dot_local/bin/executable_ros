@@ -2,4 +2,4 @@
 export TERM=xterm-256color
 CONTAINER_PATH="$HOME/projects/introduction-to-robotics/itr.sif"
 WS_SETUP="$HOME/projects/introduction-to-robotics/coursework/devel/setup.bash"
-exec apptainer run -B /run/user/$(id -u) "$CONTAINER_PATH" bash -c "source /opt/ros/noetic/setup.bash && source \"$WS_SETUP\" && exec bash"
+exec apptainer run -B /run/user/$(id -u) "$CONTAINER_PATH" bash --init-file "$WS_SETUP"
