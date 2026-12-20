@@ -1,0 +1,8 @@
+[Unit]
+Description=Immich Internal Network
+
+[Network]
+NetworkName=immich
+# Isolated: containers here can't reach other container networks (incl. their published ports).
+Options=isolate=strict
+Label=app=immich
