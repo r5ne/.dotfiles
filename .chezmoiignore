@@ -42,6 +42,7 @@ setup-deps/
 {{- end }}
 
 {{- if eq .host "server" }}
+.config/swayimg/
 .config/btop/
 .config/foot/
 .config/fsel/
@@ -62,7 +63,6 @@ setup-deps/
 .local/*
 {{- end }}
 {{- if ne .host "server" }}
-.config/radicale/
 .config/sablier/
 .config/systemd/user/*librespot*
 .config/vim/
