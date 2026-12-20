@@ -1,0 +1,28 @@
+[Unit]
+Description=ntfy Push Notification Server
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=ntfy
+Image=docker.io/binwiederhier/ntfy:latest
+AutoUpdate=registry
+Exec=serve
+
+Environment=TZ=Europe/London
+Network=proxy.network
+
+Volume=/etc/ntfy:/etc/ntfy:ro
+Volume=/srv/ntfy:/var/lib/ntfy
+
+HealthCmd=wget -q --tries=1 -O /dev/null http://localhost:80/v1/health || exit 1
+HealthInterval=30s
+HealthRetries=3
+HealthTimeout=10s
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+

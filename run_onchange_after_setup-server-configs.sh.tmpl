@@ -21,12 +21,21 @@ sudoinstall sablier.yaml /etc/sablier/sablier.yaml
 sudoinstall traefik.yml /etc/traefik/traefik.yml
 sudoinstall dynamic.yml /etc/traefik/dynamic.yml
 
+# DNS server hostnames
+sudoinstall hosts.dnsmasq /etc/hosts.dnsmasq
+
 # Shared proxy bridge
 sudoinstall proxy.network /etc/containers/systemd/proxy.network
 
 # Reverse proxy & scale-to-zero utilities
 sudoinstall sablier.service /etc/systemd/system/sablier.service
 sudoinstall traefik.container /etc/containers/systemd/traefik.container
+
+# Immich
+sudoinstall immich.network /etc/containers/systemd/immich.network
+sudoinstall immich-database.container /etc/containers/systemd/immich-database.container
+sudoinstall immich-redis.container /etc/containers/systemd/immich-redis.container
+sudoinstall immich-server.container /etc/containers/systemd/immich-server.container
 
 # Wanderer
 sudoinstall wanderer.network /etc/containers/systemd/wanderer.network
@@ -35,7 +44,10 @@ sudoinstall wanderer-db.container /etc/containers/systemd/wanderer-db.container
 sudoinstall wanderer-web.container /etc/containers/systemd/wanderer-web.container
 
 # ntfy
+sudoinstall server.yml /etc/ntfy/server.yml
+sudoinstall ntfy.container /etc/containers/systemd/ntfy.container
 
 # Radicale
+sudoinstall radicale.container /etc/containers/systemd/radicale.container
 sudoinstall radicale-config /etc/radicale/config
 {{- end -}}
