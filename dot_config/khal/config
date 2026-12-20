@@ -1,0 +1,20 @@
+[calendars]
+
+[[radicale]]
+path = ~/.local/share/calendars/*
+type = discover
+
+[locale]
+timeformat = %H:%M
+dateformat = %d/%m/%Y
+longdateformat = %d/%m/%Y
+datetimeformat = %d/%m/%Y %H:%M
+longdatetimeformat = %d/%m/%Y %H:%M
+firstweekday = 0
+local_timezone = Europe/London
+default_timezone = Europe/London
+
+[default]
+highlight_event_days = True
+timedelta = 7d
+
