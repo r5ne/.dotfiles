@@ -6,6 +6,7 @@
 {{- $host := promptChoiceOnce . "host" "What is the purpose of your machine?" $host_choices -}}
 {{- $email := promptStringOnce . "email" "What is the email of your github account?" -}}
 {{- $username := promptStringOnce . "username" "What is the username of your github account?" -}}
+{{- $radicale_password := promptStringOnce . "radicale_password" "What is your radicale password?" -}}
 
 {{- /* Variables to derive */ -}}
 
@@ -30,6 +31,7 @@
     host = {{ $host | quote }}
     email = {{ $email | quote }}
     username = {{ $username | quote }}
+    radicale_password = {{ $radicale_password | quote }}
 
     xdg_documents_dir = {{ $xdg_documents_dir | quote }}
     xdg_music_dir = {{ $xdg_music_dir | quote }}
