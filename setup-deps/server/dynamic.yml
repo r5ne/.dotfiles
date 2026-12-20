@@ -8,6 +8,18 @@ http:
           dynamic:
             displayName: Wanderer
 
+    sablier-immich:
+      plugin:
+        sablier:
+          sablierUrl: http://host.containers.internal:10000
+          group: immich
+          sessionDuration: 4h
+          keepAliveInterval: 5m
+          dynamic:
+            displayName: Immich
+          blocking:
+            timeout: 2m
+
   routers:
     wanderer:
       rule: "Host(`wanderer.home`)"
@@ -16,6 +28,14 @@ http:
       middlewares:
         - sablier-wanderer
       service: wanderer-svc
+
+    immich:
+      rule: "Host(`immich.home`)"
+      entryPoints:
+        - web
+      middlewares:
+        - sablier-immich
+      service: immich-svc
 
     radicale:
       rule: "Host(`radicale.home`)"
@@ -34,6 +54,11 @@ http:
       loadBalancer:
         servers:
           - url: "http://wanderer-web:3000"
+
+    immich-svc:
+      loadBalancer:
+        servers:
+          - url: "http://immich_server:2283"
 
     radicale-svc:
       loadBalancer:

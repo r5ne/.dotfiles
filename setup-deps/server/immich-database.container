@@ -1,0 +1,33 @@
+[Unit]
+Description=Immich PostgreSQL Database
+
+[Container]
+ContainerName=immich_postgres
+Image=ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+
+Network=immich.network
+NetworkAlias=database
+
+Volume=/srv/immich/postgres:/var/lib/postgresql/data
+EnvironmentFile=/etc/containers/systemd/immich.env
+Environment=POSTGRES_INITDB_ARGS=--data-checksums
+ShmSize=128m
+
+Notify=healthy
+HealthCmd=CMD /usr/local/bin/healthcheck.sh
+HealthInterval=15s
+HealthRetries=20
+HealthStartPeriod=60s
+HealthTimeout=10s
+
+[X-Sablier]
+Enable=true
+Group=immich
+
+[Service]
+SuccessExitStatus=143
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,36 @@
+[Unit]
+Description=Immich Server
+After=immich-redis.service immich-database.service
+Requires=immich-redis.service immich-database.service
+
+[Container]
+ContainerName=immich_server
+Image=ghcr.io/immich-app/immich-server:v4
+
+Network=immich.network
+Network=proxy.network
+
+Volume=/srv/immich/upload:/data
+Volume=/srv/immich/cache:/cache
+Volume=/etc/localtime:/etc/localtime:ro
+Volume=/home/r5ne/camera:/home/r5ne/camera:ro
+
+EnvironmentFile=/etc/containers/systemd/immich.env
+
+HealthCmd=CMD /usr/src/app/server/bin/immich-healthcheck
+HealthInterval=15s
+HealthRetries=10
+HealthStartPeriod=60s
+HealthTimeout=10s
+
+[X-Sablier]
+Enable=true
+Group=immich
+
+[Service]
+SuccessExitStatus=143
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
+
