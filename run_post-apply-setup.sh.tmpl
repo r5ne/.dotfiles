@@ -15,6 +15,12 @@ cs install metals
 echo "\033[1;34m::\033[0m Starting wallpaper switching timer"
 systemctl --user daemon-reload
 systemctl --user enable --now switch-wallpapers.timer
+
+echo "\033[1;34m::\033[0m Setting up calendar folders for pimsync"
+mkdir -p ~/.local/share/pimsync/
+mkdir -p ~/.local/share/calendars/
+echo "\033[1;34m::\033[0m Starting pimsync service"
+systemctl --user enable --now pimsync.service
 {{- end -}}
 {{ if eq .host "server" }}
 echo "\033[1;34m::\033[0m Symlinking resolv.conf from /run/systemd to /etc"
