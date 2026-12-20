@@ -1,0 +1,26 @@
+status_path "~/.local/share/pimsync/status/"
+
+storage calendars_local {
+    type vdir/icalendar
+    path ~/.local/share/calendars/
+    fileext ics
+}
+
+storage calendars_remote {
+    type caldav
+    url http://radicale.home/
+    discovery context
+    username r5ne
+    password {
+        cmd cat {{ .chezmoi.homeDir }}/.config/pimsync/password
+    }
+    interval 300
+}
+
+pair calendars {
+    storage_a calendars_local
+    storage_b calendars_remote
+    collections all
+    conflict_resolution keep b
+}
+
