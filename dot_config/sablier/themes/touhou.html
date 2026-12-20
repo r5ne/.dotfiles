@@ -79,13 +79,18 @@
             z-index: 1;
         }
 
+        html[data-pending="1"] body {
+            visibility: hidden;
+        }
+
         .portrait {
             display: block;
             width: auto;
-            height: auto;
+            height: 85vh;
             max-height: 90vh;
             max-width: 50vw;
-            min-height: 70vh;
+            object-fit: contain;
+            object-position: right center;
             opacity: 0.88;
             -webkit-mask-image: radial-gradient(ellipse 82% 86% at 50% 50%, #000 54%, transparent 97%);
             mask-image: radial-gradient(ellipse 82% 86% at 50% 50%, #000 54%, transparent 97%);
@@ -231,34 +236,26 @@
             .stage-text { max-width: 90vw; bottom: 16vh; }
         }
     </style>
+    <script>
+        (function () {
+            try {
+                const raw = sessionStorage.getItem("sablier_preset_{{ .DisplayName }}");
+                const saved = raw ? JSON.parse(raw) : null;
+                if (saved && saved.bg) {
+                    const r = document.documentElement;
+                    r.dataset.theme = saved.theme || "dark";
+                    r.style.setProperty("--bg", saved.bg);
+                    r.style.setProperty("--fg", saved.fg || "#F5F2EB");
+                }
+            } catch (_) {}
+            document.documentElement.dataset.pending = "1";
+        })();
+    </script>
 </head>
 <body>
     <!-- Uncomment once you drop a white-on-black texture into themes/imgs/pattern.png:
     <img class="bg-pattern" src="imgs/pattern.png" alt="" />
     -->
-
-    <div class="portrait-wrap">
-        <img class="portrait" data-preset="jacketko" src="imgs/jacketko.webp" alt="Character" />
-        <img class="portrait" data-preset="jacketko-1" src="imgs/jacketko-1.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="jacketko-5" src="imgs/jacketko-5.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="jacketko-labelko" src="imgs/jacketko-labelko.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="junko" src="imgs/junko.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="flandre" src="imgs/flandre.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="mokou" src="imgs/mokou.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="mokou-1" src="imgs/mokou-1.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="reimu" src="imgs/reimu.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="reimu-1" src="imgs/reimu-1.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="tenshi" src="imgs/tenshi.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="marisa" src="imgs/marisa.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="marisa-1" src="imgs/marisa-1.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="marisa" src="imgs/marisa-2.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="koishi" src="imgs/koishi-1.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="koishi-2" src="imgs/koishi-2.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="satori" src="imgs/satori.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="labelko" src="imgs/labelko.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="suwako" src="imgs/suwako.webp" alt="Character" hidden />
-        <img class="portrait" data-preset="reisen" src="imgs/reisen.webp" alt="Character" hidden />
-    </div>
 
     <div class="stage-text">
         <h3 class="line-main">Girls do their best now and are preparing. Please watch warmly until it is ready.</h3>
@@ -301,6 +298,28 @@
 
     <div class="preview-hud" id="preview-hud" hidden></div>
 
+    <div class="portrait-wrap">
+        <img class="portrait" data-preset="jacketko" src="imgs/jacketko.webp" alt="Character" decoding="async" hidden/>
+        <img class="portrait" data-preset="jacketko-1" src="imgs/jacketko-1.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="jacketko-5" src="imgs/jacketko-5.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="jacketko-labelko" src="imgs/jacketko-labelko.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="junko" src="imgs/junko.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="flandre" src="imgs/flandre.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="mokou" src="imgs/mokou.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="mokou-1" src="imgs/mokou-1.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="reimu" src="imgs/reimu.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="reimu-1" src="imgs/reimu-1.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="tenshi" src="imgs/tenshi.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="marisa" src="imgs/marisa.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="marisa-1" src="imgs/marisa-1.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="marisa" src="imgs/marisa-2.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="koishi" src="imgs/koishi-1.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="koishi-2" src="imgs/koishi-2.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="labelko" src="imgs/labelko.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="suwako" src="imgs/suwako.webp" alt="Character" decoding="async" hidden />
+        <img class="portrait" data-preset="reisen" src="imgs/reisen.webp" alt="Character" decoding="async" hidden />
+    </div>
+
     <script>
         const PALETTES = [
             {
@@ -318,14 +337,6 @@
                 fg: "#443A44",
                 muted: "#443A44",
                 accent: "#FCFCFC"
-            },
-            {
-                id: "jacketko-2",
-                name: "ジャケット子",
-                bg: "#0D0408",
-                fg: "#FFFFFF",
-                muted: "#C3C3C3",
-                accent: "#EE1313"
             },
             {
                 id: "jacketko-5",
@@ -479,6 +490,7 @@
         const now = Date.now();
 
         let chosenIndex = Math.floor(Math.random() * count);
+        let themeTs = now;
 
         if (params.has("preset")) {
             const raw = params.get("preset");
@@ -494,14 +506,19 @@
         } else if (!isPreview) {
             try {
                 const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-                if (saved && (now - saved.ts) < 15000 && saved.idx < count) {
-                    chosenIndex = saved.idx;
+                const savedIdx = saved && saved.id
+                    ? portraits.findIndex(img => img.dataset.preset === saved.id)
+                    : -1;
+                if (saved && savedIdx !== -1 && (now - saved.ts) < 15000) {
+                    chosenIndex = savedIdx;
+                    themeTs = saved.ts; // keep original timestamp so rotation fires after 15s
+                } else if (savedIdx !== -1 && count > 1 && chosenIndex === savedIdx) {
+                    chosenIndex = (chosenIndex + 1) % count;
                 }
-                sessionStorage.setItem(storageKey, JSON.stringify({ idx: chosenIndex, ts: now }));
             } catch (_) {}
         }
 
-        function applyPreset(idx, showHud = false) {
+        function applyPreset(idx, showHud = false, persist = false) {
             chosenIndex = ((idx % count) + count) % count;
             const activeImg = portraits[chosenIndex];
             const presetId = activeImg.dataset.preset;
@@ -512,19 +529,15 @@
             const rootStyle = rootEl.style;
 
             rootEl.dataset.theme = isLightColor(active.bg) ? "light" : "dark";
-
             rootStyle.setProperty("--bg", active.bg);
             rootStyle.setProperty("--fg", active.fg);
             rootStyle.setProperty("--muted", active.muted);
             rootStyle.setProperty("--accent", active.accent);
 
-            // Optional per-palette overrides
             if (active.shadow) rootStyle.setProperty("--shadow", active.shadow);
             else rootStyle.removeProperty("--shadow");
-
             if (active.success) rootStyle.setProperty("--success", active.success);
             else rootStyle.removeProperty("--success");
-
             if (active.error) rootStyle.setProperty("--error", active.error);
             else rootStyle.removeProperty("--error");
 
@@ -534,17 +547,34 @@
                 img.hidden = (i !== chosenIndex);
             });
 
+            if (persist) {
+                try {
+                    sessionStorage.setItem(storageKey, JSON.stringify({
+                        id: presetId,
+                        ts: themeTs,
+                        theme: rootEl.dataset.theme,
+                        bg: active.bg,
+                        fg: active.fg
+                    }));
+                } catch (_) {}
+            }
+
             if (showHud) {
+                const missing = paletteMap.has(presetId) ? "" : " [MISSING PALETTE]";
                 const hud = document.getElementById("preview-hud");
-                hud.textContent = `Slide [${chosenIndex + 1}/${count}] | preset="${active.id}" (${rootEl.dataset.theme}): ${displayName} (← / → to cycle)`;
+                hud.textContent = `Slide [${chosenIndex + 1}/${count}] | preset="${presetId}"${missing} (${rootEl.dataset.theme}): ${displayName} (← / → to cycle)`;
                 hud.hidden = false;
             }
         }
 
-        applyPreset(chosenIndex, params.has("preview") || params.has("preset"));
+        try {
+            applyPreset(chosenIndex, params.has("preview") || params.has("preset"), !isPreview);
+        } finally {
+            delete document.documentElement.dataset.pending;
+        }
 
-        // Freeze Sablier meta-refresh when ?preview=1 or ?preset=... is used in the URL
         if (params.has("preview") || params.has("preset")) {
+            document.querySelector('meta[http-equiv="refresh"]')?.remove();
             window.addEventListener("load", () => window.stop());
         }
 
