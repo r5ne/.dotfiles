@@ -3,6 +3,7 @@
 # Exits the script if a variable is unset or a pipe fails
 set -euo pipefail
 {{ if ne .host "server" }}
+
 echo "\033[1;34m::\033[0m Symlinking mimeapps to deprecated ~/.local/share/applications since some apps still use that list."
 ln --symbolic --force --no-target-directory --verbose $HOME/.config/mimeapps.list $HOME/.local/share/applications/mimeapps.list
 
@@ -21,6 +22,9 @@ mkdir -p ~/.local/share/pimsync/
 mkdir -p ~/.local/share/calendars/
 echo "\033[1;34m::\033[0m Starting pimsync service"
 systemctl --user enable --now pimsync.service
+echo "\033[1;34m::\033[0m Writing radicale password to ~/.config/pimsync/password & adding root permissions"
+printf '%s' {{ .radicale_password | quote }} > ~/.config/pimsync/password
+chmod 600 ~/.config/pimsync/password
 {{- end -}}
 {{ if eq .host "server" }}
 echo "\033[1;34m::\033[0m Symlinking resolv.conf from /run/systemd to /etc"
