@@ -43,6 +43,8 @@ setup-deps/
 
 {{- if eq .host "server" }}
 .config/swayimg/
+.config/systemd/user/switch-wallpapers*
+.config/systemd/user/pimsync*
 .config/btop/
 .config/foot/
 .config/fsel/
@@ -51,6 +53,7 @@ setup-deps/
 .config/mise/
 .config/niri/
 .config/nvim/
+.config/pimsync
 .config/pipewire/pipewire-pulse.conf.d/*pioneer-tunnel.conf*
 .config/qt5ct/
 .config/udiskie/
