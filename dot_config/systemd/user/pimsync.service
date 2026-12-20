@@ -1,0 +1,11 @@
+[Unit]
+Description=Synchronise calendars and contacts
+Documentation=man:pimsync
+
+[Service]
+ExecStart=/usr/bin/pimsync daemon
+Restart=on-failure
+Slice=background.slice
+
+[Install]
+WantedBy=default.target
