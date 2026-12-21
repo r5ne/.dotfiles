@@ -11,6 +11,8 @@ Any configs not mentioned are self-explanatory (generic theme/behaviour config).
 
 ```
 ├── dot_config  
+│   ├── khal
+│   │   └── config - Radicale integration
 │   ├── librewolf  
 │   │   └── librewolf  
 │   │       └── main - Requires your default profile to be called 'main'  
@@ -26,6 +28,8 @@ Any configs not mentioned are self-explanatory (generic theme/behaviour config).
 │   │   └── config.toml.tmpl  
 │   ├── npm  
 │   │   └── npmrc - XDG compliancy config  
+│   ├── pimsync
+│   │   └── pimsync.conf.tmpl - Radicale integration
 │   ├── pipewire  
 │   │   └── pipewire-pulse.conf.d  
 │   │       └── 10-pioneer-tunnel.conf - Exposes my home server connected to my Pioneer
@@ -34,10 +38,16 @@ Any configs not mentioned are self-explanatory (generic theme/behaviour config).
 │   │   └── pythonrc.py - XDG compliancy script  
 │   ├── qt5ct  
 │   │   └── qt5ct.conf.tmpl - XDG compliancy config  
+│   ├── sablier
+│   │   └── themes
+│   │       └── touhou.html - Theme for use when starting sablier managed frontends
 │   ├── shell  
 │   │   └── aliases - Cross-compatible shell aliases for command defaults & XDG compliancy  
+│   ├── swayimg
+│   │   └── init.lua - Utilities for quickly selecting & deleting a grid of images
 │   ├── systemd  
 │   │   └── user  
+│   │       ├── pimsync.service - Synchronises calDev from a radicale remote server to local
 │   │       ├── switch-wallpapers.service.tmpl - Service to switch to a random wallpaper  
 │   │       └── switch-wallpapers.timer - Timer to switch wallpapers daily  
 │   ├── xdg-desktop-portal  
@@ -77,6 +87,8 @@ Any configs not mentioned are self-explanatory (generic theme/behaviour config).
 │           /usr/share/applications. Finally also defines some custom openers for wrapper
 │           scripts (e.g. touhou6) & floating-window TUI utilities via the tui-open binary  
 ├── setup-deps  
+│   ├── server
+│   │   └── hosts.dnsmasq - Configures hostnames to be resolved by the server
 │   └── tui-launch.c - Compiles to a fast tui-launch binary in .local/bin for use in
 │       .desktop files that launch TUI utilities as a floating foot window  
 ├── run_onchange_setup-root-configs.sh.tmpl - Requires sudo and writes configs found in root
