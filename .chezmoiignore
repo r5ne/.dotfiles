@@ -8,8 +8,6 @@ setup-deps/
 .config/alsoft*
 .config/gpu-screen-recorder/
 
-.config/matugen/templates/discord*
-.config/matugen/templates/prismlauncher.json*
 .config/digikam*
 
 .local/bin/scripts/*digikam*
