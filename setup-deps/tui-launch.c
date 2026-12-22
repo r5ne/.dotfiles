@@ -10,6 +10,10 @@
 #include <unistd.h>
 
 #define MAX_IPC_BUF (4 * 1024 * 1024)
+#ifndef DEFAULT_SIZE
+#define DEFAULT_SIZE "100x25"
+#endif
+
 
 static bool write_all(int fd, const char *buf, size_t len) {
     size_t sent = 0;
@@ -137,7 +141,7 @@ static bool try_focus_niri(const char *app_id) {
 
 int main(int argc, char **argv) {
     const char *app_id = NULL;
-    const char *size = "120x40";
+    const char *size = DEFAULT_SIZE;
     int i = 1;
 
     while (i < argc) {
