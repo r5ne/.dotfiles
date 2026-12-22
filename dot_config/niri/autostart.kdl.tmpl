@@ -18,6 +18,10 @@ window-rule {
 // desktop utils
 spawn-sh-at-startup "waybar"
 spawn-at-startup "awww-daemon"
+{{- if eq .host "work" }}
+spawn-at-startup "sh" "-c" "[ -r \"$HOME/.config/bw_session\" ] && keyctl padd user bw_session @u < \"$HOME/.config/bw_session\" >/dev/null"
+{{- end }}
+
 
 {{- if eq .host "home" }}
 // Device automounting
