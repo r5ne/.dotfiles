@@ -1,12 +1,16 @@
 #!/bin/sh
-{{- if ne .host "server" -}}
-# tui-launch.c sha256: {{ include "setup-deps/tui-launch.c" | sha256sum }}
-
+{{ if ne .host "server" -}}
 set -eu
 
+# Rebuild when source changes: {{ include (joinPath .chezmoi.sourceDir "setup-deps/tui-launch.c") | sha256sum }}
 SRC="{{ joinPath .chezmoi.sourceDir "setup-deps/tui-launch.c" }}"
 OUT="${HOME}/.local/bin/tui-launch"
+SIZE="{{ if eq .device "laptop" }}120x25{{ else }}120x40{{ end }}"
 
+echo "Compiling tui-launch.c (default size: ${SIZE})"
 mkdir -p "${HOME}/.local/bin"
-gcc -O2 -march=native -Wall -Wextra -Wpedantic "${SRC}" -o "${OUT}"
-{{- end -}}
+gcc -O2 -march=native -Wall -Wextra -Wpedantic \
+    "-DDEFAULT_SIZE=\"${SIZE}\"" \
+    "${SRC}" -o "${OUT}"
+{{ end -}}
+
