@@ -113,6 +113,11 @@ SUBSYSTEM=="hidraw", ATTRS{idVendor}=="8089", TAG+="uaccess"
 SUBSYSTEM=="usb", ATTRS{idVendor}=="8089", TAG+="uaccess"
 EOF
 sudo udevadm control --reload-rules && sudo udevadm trigger
+msg "Override empty resolv.conf with recommended /run/systemd/resolve/stub-resolv.conf"
+sudo ln --symbolic --force /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+msg "Restart the network stack to apply dns config"
+sudo systemctl restart systemd-resolved
+sudo systemctl restart tailscaled
 {{- end }}
 
 {{- if eq .host "server" }}
