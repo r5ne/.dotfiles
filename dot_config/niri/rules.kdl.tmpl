@@ -6,12 +6,13 @@ window-rule {
     {{ if eq .device "pc" }}match app-id="org.prismlauncher.PrismLauncher"{{ end }}
     default-column-width { proportion 0.5; }
 }
-
+{{ if eq .device "laptop" }}
 // Windows which should default to 75% size
 window-rule {
-    {{ if eq .device "laptop" }}match app-id="org.prismlauncher.PrismLauncher"{{ end }}
+    match app-id="org.prismlauncher.PrismLauncher"
     default-column-width { proportion 0.75; }
 }
+{{- end }}
 
 // Window workspace restrictions
 window-rule {
